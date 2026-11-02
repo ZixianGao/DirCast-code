@@ -84,10 +84,10 @@ python -m dircast.long_stream --ckpt runs/dircast/ckpt_ep2.pt --out outputs/long
 ## Citation
 
 ```bibtex
-@inproceedings{Gao2026DirCastLE,
+@article{gao2026dircast,
   title={DirCast: Live Esports Directing and Commentary with a Single Streaming Video-Language Model},
-  author={Zi-Xian Gao and Li-Xin Xiu and Peng-Hao Luo and Xiangcheng Cao and Zi-Qi Cai and Zhen Li and Erwin Wu and Kai-Peng Zhang},
-  year={2026},
-  url={https://api.semanticscholar.org/CorpusID:293936128}
+  author={Gao, Zixian and Xiu, Lixin and Luo, Penghao and Cao, Xiangcheng and Cai, Ziqi and Li, Zhen and Wu, Erwin and Zhang, Kaipeng},
+  journal={arXiv preprint arXiv:2610.31734},
+  year={2026}
 }
 ```
