@@ -1,0 +1,5 @@
+{
+  "_comment": "Match-level split (no match appears in two splits). Test/val matches were chosen among matches with >=90% LIVE seconds and >=90% on-screen labels, from different broadcast days. Everything else is train.",
+  "test": [8974370288, 8975647643, 8975732660, 8976511215],
+  "val": [8970470057, 8974217041, 8974508003]
+}

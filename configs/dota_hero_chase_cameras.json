@@ -1,0 +1,12 @@
+[
+  {"camera_id": "hero_0", "mode": "hero", "slot": 0, "description": "Hero Chase feed following player slot 0 (Radiant 1)"},
+  {"camera_id": "hero_1", "mode": "hero", "slot": 1, "description": "Hero Chase feed following player slot 1 (Radiant 2)"},
+  {"camera_id": "hero_2", "mode": "hero", "slot": 2, "description": "Hero Chase feed following player slot 2 (Radiant 3)"},
+  {"camera_id": "hero_3", "mode": "hero", "slot": 3, "description": "Hero Chase feed following player slot 3 (Radiant 4)"},
+  {"camera_id": "hero_4", "mode": "hero", "slot": 4, "description": "Hero Chase feed following player slot 4 (Radiant 5)"},
+  {"camera_id": "hero_5", "mode": "hero", "slot": 5, "description": "Hero Chase feed following player slot 5 (Dire 1)"},
+  {"camera_id": "hero_6", "mode": "hero", "slot": 6, "description": "Hero Chase feed following player slot 6 (Dire 2)"},
+  {"camera_id": "hero_7", "mode": "hero", "slot": 7, "description": "Hero Chase feed following player slot 7 (Dire 3)"},
+  {"camera_id": "hero_8", "mode": "hero", "slot": 8, "description": "Hero Chase feed following player slot 8 (Dire 4)"},
+  {"camera_id": "hero_9", "mode": "hero", "slot": 9, "description": "Hero Chase feed following player slot 9 (Dire 5)"}
+]

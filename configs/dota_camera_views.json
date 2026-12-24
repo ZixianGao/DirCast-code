@@ -1,0 +1,38 @@
+[
+  {
+    "camera_id": "map_wide",
+    "lookat": [0, 0],
+    "distance": 2400,
+    "description": "central map-wide tactical view"
+  },
+  {
+    "camera_id": "radiant_top",
+    "lookat": [-3000, -2200],
+    "distance": 1800,
+    "description": "radiant top-lane area"
+  },
+  {
+    "camera_id": "dire_top",
+    "lookat": [3000, 2200],
+    "distance": 1800,
+    "description": "dire top-lane area"
+  },
+  {
+    "camera_id": "radiant_bottom",
+    "lookat": [-3000, 2200],
+    "distance": 1800,
+    "description": "radiant bottom-lane area"
+  },
+  {
+    "camera_id": "dire_bottom",
+    "lookat": [3000, -2200],
+    "distance": 1800,
+    "description": "dire bottom-lane area"
+  },
+  {
+    "camera_id": "river",
+    "lookat": [0, 260],
+    "distance": 1500,
+    "description": "river and Roshan approach"
+  }
+]

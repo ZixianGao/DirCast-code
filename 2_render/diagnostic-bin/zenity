@@ -1,0 +1,12 @@
+#!/bin/sh
+# Headless Dota invokes zenity for fatal startup messages.  The system zenity
+# cannot load under Dota's private NVIDIA library path, so preserve the actual
+# message in the renderer stdio log instead of opening a desktop dialog.
+if [ "${1:-}" = "--version" ]; then
+  printf '4.0.0\n'
+  exit 0
+fi
+printf 'DOTA_ZENITY_MESSAGE:' >&2
+printf ' %s' "$@" >&2
+printf '\n' >&2
+exit 0

@@ -1,0 +1,7 @@
+.conda/
+data/
+outputs/
+1_collect/dota_observer_extract/dota_observer_extract
+__pycache__/
+*.pyc
+.env
