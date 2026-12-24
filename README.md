@@ -5,8 +5,8 @@ Scripts that build the ten-camera Dota 2 directing data for [DirCast](https://gi
 ```
 1_collect/   download replays and broadcast videos, align them in time
 2_render/    render ten hero cameras per match, align the captures, package clips
-3_label/     per-second director labels, commentary transcripts, checks, dataset index
-common/      shared modules (replay clock with pauses, OCR thread limits)
+3_label/     per-second director labels, commentary transcripts and polishing, checks, dataset index
+common/      shared modules (replay clock with pauses, OCR thread limits, match line-ups)
 configs/     camera set and match-level train / val / test split
 ```
 
@@ -91,4 +91,28 @@ python 3_label/verify_labels_gpt.py --sample <sample.json> --out outputs/gpt_ver
 python 3_label/apply_llm_verification.py
 ```
 
-Rebuilding the index overwrites it, so run `add_commentary_to_index.py` and `apply_llm_verification.py` again afterwards. `relink_index.py` rewrites the paths after the data has been moved.
+Polish the transcripts with an LLM (paid API, same two variables; GPT-5-mini by default). It fixes misheard names and terms, removes fillers and keeps the speech timing:
+
+```bash
+python 3_label/polish_commentary.py
+python 3_label/add_commentary_to_index.py --polished             # outputs/real_herocam_dataset_polished/
+```
+
+Rebuilding the index overwrites it, so run `apply_llm_verification.py` and both `add_commentary_to_index.py` commands again afterwards. `relink_index.py` rewrites the paths after the data has been moved.
+
+## 4. Use with the training code
+
+The code on `main` reads one folder, `DIRCAST_DATA`. Link the results into that layout:
+
+```bash
+D=/path/to/dataset; PD="${PD_ROOT:-$PWD}"
+mkdir -p "$D/matches" "$D/meta/constants"
+ln -s "$PWD/outputs/real_herocam_dataset" "$D/index"
+ln -s "$PWD/outputs/real_herocam_dataset_polished" "$D/index_polished"
+for m in outputs/real_herocam_[0-9]*; do [ -d "$m" ] && ln -s "$PWD/$m" "$D/matches/${m##*_}"; done
+ln -s "$PD/data/meta/matches" "$D/meta/matches"
+cp "$PD/data/s4/hero_constants.json" "$D/meta/constants/heroes.json"
+curl -o "$D/meta/constants/items.json" https://api.opendota.com/api/constants/items
+```
+
+Then set `DIRCAST_DATA=$D` and `DIRCAST_INDEX=$D/index_polished`, and run `python -m dircast.game_state` on `main` before training.
